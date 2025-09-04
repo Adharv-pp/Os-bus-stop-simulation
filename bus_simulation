@@ -1,0 +1,91 @@
+import time
+
+# ------------------ FIRST-COME, FIRST-SERVED ------------------
+def simulate_fcfs(passengers):
+    print("=== First-Come, First-Served (FCFS) ===")
+    queue = passengers.copy()
+    bus_capacity = 3
+
+    while len(queue) > 0:
+        print("\nA bus arrives! It can take", bus_capacity, "passengers.")
+        people_on_bus = 0
+
+        while people_on_bus < bus_capacity and len(queue) > 0:
+            current_person = queue.pop(0)
+            print(current_person, "has boarded the bus.")
+            people_on_bus += 1
+            time.sleep(1)
+
+        if len(queue) > 0:
+            print(len(queue), "people are still waiting.")
+        else:
+            print("Everyone is on board. FCFS simulation done!")
+
+
+# ------------------ PRIORITY SCHEDULING ------------------
+def simulate_priority(passengers_with_priority):
+    print("\n=== Priority Scheduling ===")
+    queue = sorted(passengers_with_priority, key=lambda p: p["priority"])
+    bus_capacity = 3
+
+    while len(queue) > 0:
+        print("\nA bus arrives! It can take", bus_capacity, "passengers.")
+        people_on_bus = 0
+
+        while people_on_bus < bus_capacity and len(queue) > 0:
+            passenger = queue.pop(0)
+            print(passenger["name"], "(Priority:", passenger["priority"], ") boarded.")
+            people_on_bus += 1
+            time.sleep(1)
+
+        if len(queue) > 0:
+            print(len(queue), "people are still waiting.")
+        else:
+            print("Everyone is on board. Priority simulation done!")
+
+
+# ------------------ ROUND ROBIN ------------------
+def simulate_round_robin(passengers):
+    print("\n=== Round-Robin Scheduling ===")
+    queue = passengers.copy()
+    bus_capacity = 2
+    bus_number = 1
+
+    while len(queue) > 0:
+        print("\nBus", bus_number, "arrives! It can take", bus_capacity, "passengers.")
+        people_this_trip = []
+
+        count = 0
+        while count < bus_capacity and len(queue) > 0:
+            person = queue.pop(0)
+            people_this_trip.append(person)
+            count += 1
+
+        for boarded_person in people_this_trip:
+            print(boarded_person, "boards the bus.")
+            time.sleep(1)
+
+        bus_number += 1
+
+    print("Everyone is on board. Round-Robin simulation done!")
+
+
+# ------------------ MAIN PROGRAM ------------------
+if __name__ == "__main__":
+    fcfs_passengers = ["Passenger 1", "Passenger 2", "Passenger 3",
+                       "Passenger 4", "Passenger 5"]
+
+    priority_passengers = [
+        {"name": "Passenger A", "priority": 3},
+        {"name": "Passenger B", "priority": 1},
+        {"name": "Passenger C", "priority": 4},
+        {"name": "Passenger D", "priority": 2},
+        {"name": "Passenger E", "priority": 1},
+    ]
+
+    rr_passengers = ["Passenger I", "Passenger II", "Passenger III",
+                     "Passenger IV", "Passenger V"]
+
+    simulate_fcfs(fcfs_passengers)
+    simulate_priority(priority_passengers)
+    simulate_round_robin(rr_passengers)
